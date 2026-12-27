@@ -1,0 +1,400 @@
+---
+title: Brand guidelines
+subtitle: "Colors, type and waves of the Abstrave theme"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    smooth-scroll: true
+    grid:
+      body-width: 900px
+    include-in-header:
+      text: |
+        <style>
+        .sb-lede { margin-block: 0.5rem 1.5rem; font-size: clamp(1.8rem, 5vw, 2.75rem); font-weight: 600; line-height: 1.2; }
+        .sb-lede p { margin: 0; }
+        .sb-name { display: block; font-weight: 600; }
+        .sb-hex { font-family: var(--bs-font-monospace); font-size: 0.75rem; }
+
+        /* Banner colors, with the waves softened on the dark one */
+        .sb-mist { --banner: var(--brand-mist); --text: var(--brand-ink); }
+        .sb-lagoon { --fade: 0.4; --banner: var(--brand-lagoon); --text: var(--brand-mist); }
+
+        /* Principles, each led by one more wave line */
+        .sb-principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-block: 2rem; }
+        .sb-principles > div::before { display: block; width: 3rem; height: 1.75rem; margin-bottom: 0.6rem; content: ""; background: var(--brand-teal); mask: var(--wave) center / contain no-repeat; }
+        .sb-principles > :nth-child(1) { --wave: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 28"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" d="M2 24C14 16 24 28 46 16"/></svg>'); }
+        .sb-principles > :nth-child(2) { --wave: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 28"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" d="M2 24C14 16 24 28 46 16M2 16C14 8 24 20 46 10"/></svg>'); }
+        .sb-principles > :nth-child(3) { --wave: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 28"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" d="M2 24C14 16 24 28 46 16M2 16C14 8 24 20 46 10M2 8C14 0 24 12 46 4"/></svg>'); }
+        .sb-principles p { margin: 0.25rem 0 0; font-size: 0.9rem; line-height: 1.5; }
+
+        /* Teals as circles, like the mark of the logo */
+        .sb-swell { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-block: 1.5rem 2rem; }
+        .sb-swell > div { display: grid; grid-template-rows: auto auto auto 1fr; }
+        .sb-swell i { display: flex; align-items: center; justify-content: center; align-self: end; width: min(100%, var(--size)); aspect-ratio: 1; margin-bottom: 0.75rem; color: var(--ink); font-size: 1.15rem; font-style: normal; font-weight: 600; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 50%; }
+        .sb-swell p { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.45; }
+
+        /* Proportion */
+        .sb-matrix { display: flex; height: 7rem; margin-block: 1.5rem; overflow: hidden; border: 1px solid var(--bs-border-color); border-radius: 6px; }
+        .sb-matrix div { background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--n) - 1px), rgb(105 105 105 / 0.25) 0 calc(100% / var(--n))) var(--swatch); flex: var(--n); }
+
+        /* Text and surfaces */
+        .sb-strip { display: flex; margin-block: 1rem 1.5rem; overflow: hidden; border: 1px solid var(--bs-border-color); border-radius: 6px; }
+        .sb-strip > div { flex: 1; min-width: 0; min-height: 8.5rem; padding: 0.8rem; color: var(--ink); background: var(--swatch); }
+        .sb-strip p { margin: 0.4rem 0 0; font-size: 0.8rem; line-height: 1.4; }
+
+        /* Supporting pairs as overlapping circles */
+        .sb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.5rem; margin-block: 1.5rem; }
+        .sb-duo { display: flex; margin-bottom: 0.6rem; }
+        .sb-duo i { width: 4rem; aspect-ratio: 1; background: var(--swatch); border-radius: 50%; }
+        .sb-duo i + i { margin-left: -1.1rem; }
+        .sb-pairs p { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.45; }
+
+        /* Role table */
+        .sb-chip { display: inline-block; width: 1rem; height: 1rem; margin-right: 0.45rem; vertical-align: -0.15rem; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 50%; }
+        .sb-ratio { margin-left: 0.35rem; font-size: 0.8em; opacity: 0.75; }
+
+        /* Sample pages with fixed colors, so that both modes show side by side */
+        .sb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-block: 1.5rem; }
+        .sb-page { overflow: hidden; color: var(--fg); background: var(--bg); border: 1px solid var(--bs-border-color); border-radius: 6px; }
+        .sb-light { --bg: var(--brand-white); --fg: var(--brand-ink); --head: var(--brand-ink); --link: var(--brand-teal-dark); --code: var(--brand-steel); --code-bg: var(--brand-smoke); --block: var(--brand-smoke); }
+        .sb-dark { --bg: var(--brand-abyss); --fg: var(--brand-fog); --head: var(--brand-mist-light); --link: var(--brand-teal-light); --code: var(--brand-steel-light); --code-bg: var(--brand-slate); --block: var(--brand-trench); }
+        .sb-banner { position: relative; display: flex; align-items: center; min-height: 6.5rem; padding: 1rem 1.25rem; overflow: hidden; color: var(--text); font-size: 1.25rem; font-weight: 600; background: var(--banner); }
+        .sb-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right; opacity: var(--fade, 1); }
+        .sb-body { padding: 1.25rem; }
+        .sb-body p { margin-bottom: 0.9rem; }
+        .sb-body .sb-name { margin-bottom: 0.4rem; color: var(--head); font-size: 1.266rem; }
+        .sb-body u { color: var(--link); }
+        .sb-body code, .sb-body code:not(.sourceCode) { color: var(--code); background: var(--code-bg); border-radius: 6px; }
+        .sb-body .sb-block { padding: 0.6rem 0.8rem; color: var(--code); font-family: var(--bs-font-monospace); font-size: 0.85rem; background: var(--block); border-radius: 6px; }
+        .sb-body dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 1.25rem 0 0; font-size: 0.8rem; }
+        .sb-body dt { font-weight: 600; }
+        .sb-body dd { margin: 0; }
+
+        /* Type specimens */
+        .sb-type { display: grid; grid-template-columns: 12rem 1fr; gap: 0 2rem; align-items: center; padding-block: 1.75rem; border-top: 1px solid var(--bs-border-color); font-family: var(--face); }
+        .sb-type .sb-aa { color: var(--brand-teal); font-size: 7.5rem; line-height: 1; }
+        .sb-type .sb-face { margin: 0; font-size: 1.75rem; line-height: 1.3; }
+        .sb-type .sb-role { margin: 0 0 0.75rem; font-family: var(--bs-body-font-family); }
+        .sb-type .sb-glyphs { margin: 0 0 0.75rem; line-height: 1.6; overflow-wrap: anywhere; }
+        .sb-weights { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
+        .sb-scale { margin-block: 1.5rem; }
+        .sb-scale > div { display: grid; grid-template-columns: 10rem 1fr; align-items: baseline; padding-block: 0.4rem; font-weight: 600; line-height: 1.3; border-bottom: 1px solid var(--bs-border-color); }
+        .sb-scale .sb-hex { font-weight: 400; }
+
+        /* Motif construction */
+        .sb-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-block: 1.5rem; }
+        .sb-tiles svg { display: block; width: 100%; color: var(--brand-teal); background: var(--banner); border-radius: 6px; }
+        .sb-tiles p { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.5; }
+        .sb-wide .sb-banner { min-height: 11rem; font-size: 1.5rem; border-radius: 6px; }
+
+        /* Contrast examples */
+        .sb-sample { display: flex; align-items: center; justify-content: center; min-height: 6.5rem; padding: 1rem; color: var(--ink); font-size: 1.25rem; font-weight: 600; text-align: center; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 6px; }
+        .sb-two figcaption { margin-top: 0.5rem; color: var(--bs-body-color); font-size: 0.85rem; }
+        .sb-two figure { margin: 0; }
+
+        @media (max-width: 991.98px) {
+          .sb-principles { grid-template-columns: 1fr; gap: 1rem; }
+          .sb-swell { grid-template-columns: 1fr; }
+          .sb-swell > div { grid-template: auto auto 1fr / 6rem 1fr; column-gap: 1rem; align-items: center; }
+          .sb-swell i { grid-row: span 3; align-self: center; justify-self: center; width: 5rem; margin: 0; font-size: 0.9rem; }
+          .sb-strip { flex-direction: column; }
+          .sb-strip > div { min-height: 0; }
+          .sb-two { grid-template-columns: 1fr; }
+          .sb-contrast { grid-template-columns: 1fr 1fr; gap: 1rem; }
+          .sb-scale > div { grid-template-columns: 1fr; }
+          .sb-sample { padding: 0.75rem; font-size: 1rem; }
+          .sb-type { grid-template-columns: 1fr; }
+          .sb-type .sb-aa { margin-bottom: 0.75rem; font-size: 5.5rem; }
+          .sb-tiles { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Logo on the banner color of each mode */
+        .sb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-block: 1.5rem; }
+        .sb-logos figure { margin: 0; }
+        .sb-logos figure > div { display: flex; align-items: center; justify-content: center; min-height: 9rem; padding: 1.5rem; background: var(--page); border: 1px solid var(--bs-border-color); border-radius: 6px; }
+        .sb-logos img { width: min(100%, 17rem); }
+        .sb-logos figcaption { margin-top: 0.5rem; color: var(--bs-body-color); font-size: 0.85rem; }
+        @media (max-width: 575.98px) { .sb-logos { grid-template-columns: 1fr; } }
+        </style>
+---
+
+::: {.sb-lede}
+Calm, readable and flowing.
+:::
+
+Abstrave is a brand for Quarto documents, websites and presentations. It carries over the look of [abstrave](https://github.com/royfrancis/abstrave), the Quarto template for courses, and adds a dark mode.
+
+```{=html}
+<div class="sb-principles">
+<div><span class="sb-name">Calm</span><p>Mostly white pages with soft teal tints. One accent color, no heavy borders and gently rounded corners.</p></div>
+<div><span class="sb-name">Readable</span><p>Dark slate text in a friendly, rounded sans, a fixed-width face for code and a restrained type scale.</p></div>
+<div><span class="sb-name">Consistent</span><p>Websites and slides share one palette, one set of fonts and the same rounded corners. Only the sizes differ.</p></div>
+</div>
+```
+
+## Teals
+
+Teals carry the brand. The number in each circle is the contrast ratio of its own text.
+
+```{=html}
+<div class="sb-swell">
+<div><i style="--swatch: var(--brand-mist-light); --ink: var(--brand-ink); --size: 8rem">13.6</i><span class="sb-name">mist-light</span><span class="sb-hex">{{< brand color mist-light >}}</span><p>Blockquotes in light mode</p></div>
+<div><i style="--swatch: var(--brand-mist); --ink: var(--brand-ink); --size: 8rem">11.5</i><span class="sb-name">mist</span><span class="sb-hex">{{< brand color mist >}}</span><p>Banner and navbar in light mode, tertiary buttons</p></div>
+<div><i style="--swatch: var(--brand-teal-light); --ink: var(--brand-ink); --size: 8rem">8.6</i><span class="sb-name">teal-light</span><span class="sb-hex">{{< brand color teal-light >}}</span><p>Wave lines, secondary buttons, links in dark mode</p></div>
+<div><i style="--swatch: var(--brand-teal); --ink: var(--brand-ink); --size: 8rem">4.4</i><span class="sb-name">teal</span><span class="sb-hex">{{< brand color teal >}}</span><p>Accent, note callouts, rules of blockquotes</p></div>
+<div><i style="--swatch: var(--brand-teal-dark); --ink: var(--brand-white); --size: 8rem">5.2</i><span class="sb-name">teal-dark</span><span class="sb-hex">{{< brand color teal-dark >}}</span><p>Links and primary buttons</p></div>
+<div><i style="--swatch: var(--brand-teal-deep); --ink: var(--brand-white); --size: 8rem">6.5</i><span class="sb-name">teal-deep</span><span class="sb-hex">{{< brand color teal-deep >}}</span><p>Links and primary buttons on slides, active navbar item in light mode</p></div>
+</div>
+```
+
+## Proportion
+
+Think of a page as a hundred lines. About 70 are white space and dark text, 15 are mist, 10 are teal-light and only 5 are teal or darker. Keep the strong teals to small areas such as links, buttons and badges.
+
+```{=html}
+<div class="sb-matrix" role="img" aria-label="A hundred lines: 70 white, 15 mist, 10 teal-light and 5 teal"><div style="--n: 70; --swatch: var(--brand-white)"></div><div style="--n: 15; --swatch: var(--brand-mist)"></div><div style="--n: 10; --swatch: var(--brand-teal-light)"></div><div style="--n: 5; --swatch: var(--brand-teal)"></div></div>
+```
+
+These shares are a guide, not a measurement.
+
+## Text and surfaces
+
+Text is a dark slate rather than pure black. Light mode is built on white, with smoke behind code.
+
+```{=html}
+<div class="sb-strip">
+<div style="--swatch: var(--brand-ink); --ink: var(--brand-white)"><span class="sb-name">ink</span><span class="sb-hex">{{< brand color ink >}}</span><p>Text and headings</p></div>
+<div style="--swatch: var(--brand-gray); --ink: var(--brand-white)"><span class="sb-name">gray</span><span class="sb-hex">{{< brand color gray >}}</span><p>Footer</p></div>
+<div style="--swatch: var(--brand-smoke); --ink: var(--brand-ink)"><span class="sb-name">smoke</span><span class="sb-hex">{{< brand color smoke >}}</span><p>Code background</p></div>
+<div style="--swatch: var(--brand-white); --ink: var(--brand-ink)"><span class="sb-name">white</span><span class="sb-hex">{{< brand color white >}}</span><p>Page</p></div>
+</div>
+```
+
+Dark mode keeps a trace of teal in every surface.
+
+```{=html}
+<div class="sb-strip">
+<div style="--swatch: var(--brand-lagoon); --ink: var(--brand-mist)"><span class="sb-name">lagoon</span><span class="sb-hex">{{< brand color lagoon >}}</span><p>Banner and navbar</p></div>
+<div style="--swatch: var(--brand-slate); --ink: var(--brand-fog)"><span class="sb-name">slate</span><span class="sb-hex">{{< brand color slate >}}</span><p>Inline code, blockquotes</p></div>
+<div style="--swatch: var(--brand-abyss); --ink: var(--brand-fog)"><span class="sb-name">abyss</span><span class="sb-hex">{{< brand color abyss >}}</span><p>Page</p></div>
+<div style="--swatch: var(--brand-trench); --ink: var(--brand-fog)"><span class="sb-name">trench</span><span class="sb-hex">{{< brand color trench >}}</span><p>Code blocks</p></div>
+<div style="--swatch: var(--brand-haze); --ink: var(--brand-trench)"><span class="sb-name">haze</span><span class="sb-hex">{{< brand color haze >}}</span><p>Footer text</p></div>
+<div style="--swatch: var(--brand-fog); --ink: var(--brand-ink)"><span class="sb-name">fog</span><span class="sb-hex">{{< brand color fog >}}</span><p>Text</p></div>
+</div>
+```
+
+## Supporting colors
+
+Each supporting color is a pair. The deeper one works in light mode and the lighter one in dark mode.
+
+```{=html}
+<div class="sb-pairs">
+<div><span class="sb-duo"><i style="--swatch: var(--brand-sage)"></i><i style="--swatch: var(--brand-sage-light)"></i></span><span class="sb-name">sage</span><span class="sb-hex">{{< brand color sage >}}</span><br><span class="sb-hex">{{< brand color sage-light >}}</span><p>Success messages and tips</p></div>
+<div><span class="sb-duo"><i style="--swatch: var(--brand-steel)"></i><i style="--swatch: var(--brand-steel-light)"></i></span><span class="sb-name">steel</span><span class="sb-hex">{{< brand color steel >}}</span><br><span class="sb-hex">{{< brand color steel-light >}}</span><p>Code and information</p></div>
+<div><span class="sb-duo"><i style="--swatch: var(--brand-gold)"></i><i style="--swatch: var(--brand-gold-light)"></i></span><span class="sb-name">gold</span><span class="sb-hex">{{< brand color gold >}}</span><br><span class="sb-hex">{{< brand color gold-light >}}</span><p>Warnings</p></div>
+<div><span class="sb-duo"><i style="--swatch: var(--brand-rust)"></i><i style="--swatch: var(--brand-rust-light)"></i></span><span class="sb-name">rust</span><span class="sb-hex">{{< brand color rust >}}</span><br><span class="sb-hex">{{< brand color rust-light >}}</span><p>Caution callouts</p></div>
+<div><span class="sb-duo"><i style="--swatch: var(--brand-berry)"></i><i style="--swatch: var(--brand-berry-light)"></i></span><span class="sb-name">berry</span><span class="sb-hex">{{< brand color berry >}}</span><br><span class="sb-hex">{{< brand color berry-light >}}</span><p>Errors and important callouts</p></div>
+</div>
+```
+
+## Color roles
+
+Choose a color by its role and it follows the light or dark mode of the reader. The number is its contrast ratio against the page.
+
+::: {.sb-roles}
+| Role | Light mode | Dark mode |
+|---|---|---|
+| Text | [[]{.sb-chip style="--swatch: var(--brand-ink)"}ink]{.text-nowrap} [15.0]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-fog)"}fog]{.text-nowrap} [13.4]{.sb-ratio} |
+| Headings | [[]{.sb-chip style="--swatch: var(--brand-ink)"}ink]{.text-nowrap} [15.0]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-mist-light)"}mist-light]{.text-nowrap} [15.5]{.sb-ratio} |
+| Links | [[]{.sb-chip style="--swatch: var(--brand-teal-dark)"}teal-dark]{.text-nowrap} [5.2]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-teal-light)"}teal-light]{.text-nowrap} [9.8]{.sb-ratio} |
+| Primary | [[]{.sb-chip style="--swatch: var(--brand-teal)"}teal]{.text-nowrap} [3.4]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-teal)"}teal]{.text-nowrap} [5.1]{.sb-ratio} |
+| Secondary | [[]{.sb-chip style="--swatch: var(--brand-teal-light)"}teal-light]{.text-nowrap} [1.7]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-teal-light)"}teal-light]{.text-nowrap} [9.8]{.sb-ratio} |
+| Tertiary | [[]{.sb-chip style="--swatch: var(--brand-mist)"}mist]{.text-nowrap} [1.3]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-mist)"}mist]{.text-nowrap} [13.1]{.sb-ratio} |
+| Success | [[]{.sb-chip style="--swatch: var(--brand-sage)"}sage]{.text-nowrap} [3.0]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-sage-light)"}sage-light]{.text-nowrap} [8.5]{.sb-ratio} |
+| Info | [[]{.sb-chip style="--swatch: var(--brand-steel)"}steel]{.text-nowrap} [5.8]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-steel-light)"}steel-light]{.text-nowrap} [7.5]{.sb-ratio} |
+| Warning | [[]{.sb-chip style="--swatch: var(--brand-gold)"}gold]{.text-nowrap} [2.4]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-gold-light)"}gold-light]{.text-nowrap} [9.6]{.sb-ratio} |
+| Danger | [[]{.sb-chip style="--swatch: var(--brand-berry)"}berry]{.text-nowrap} [5.2]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-berry-light)"}berry-light]{.text-nowrap} [6.9]{.sb-ratio} |
+| Footer | [[]{.sb-chip style="--swatch: var(--brand-gray)"}gray]{.text-nowrap} [5.5]{.sb-ratio} | [[]{.sb-chip style="--swatch: var(--brand-haze)"}haze]{.text-nowrap} [7.3]{.sb-ratio} |
+:::
+
+## Light and dark
+
+The two modes share one layout and one set of fonts. Only the colors change.
+
+```{=html}
+<div class="sb-two">
+<div class="sb-page sb-light">
+<div class="sb-banner sb-mist">Light mode<img src="_extensions/abstrave/assets/waves.webp" alt=""></div>
+<div class="sb-body">
+<span class="sb-name">Heading</span>
+<p>Body text with <u>a link</u> and <code>inline code</code>.</p>
+<div class="sb-block">quarto render</div>
+<dl><dt>Banner</dt><dd>mist</dd><dt>Page</dt><dd>white</dd><dt>Inline code</dt><dd>smoke</dd><dt>Code block</dt><dd>smoke</dd></dl>
+</div>
+</div>
+<div class="sb-page sb-dark">
+<div class="sb-banner sb-lagoon">Dark mode<img src="_extensions/abstrave/assets/waves.webp" alt=""></div>
+<div class="sb-body">
+<span class="sb-name">Heading</span>
+<p>Body text with <u>a link</u> and <code>inline code</code>.</p>
+<div class="sb-block">quarto render</div>
+<dl><dt>Banner</dt><dd>lagoon</dd><dt>Page</dt><dd>abyss</dd><dt>Inline code</dt><dd>slate</dd><dt>Code block</dt><dd>trench</dd></dl>
+</div>
+</div>
+</div>
+```
+
+## Typography
+
+Two families, both free from Google Fonts.
+
+```{=html}
+<div>
+<div class="sb-type" style="--face: Nunito, sans-serif">
+<div class="sb-aa" style="font-weight: 600" aria-hidden="true">Aa</div>
+<div>
+<p class="sb-face" style="font-weight: 600">Nunito</p>
+<p class="sb-role">Text at weight 400 and headings at weight 600</p>
+<p class="sb-glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+<p class="sb-weights"><span style="font-weight: 400">Regular 400</span><span style="font-weight: 500">Medium 500</span><span style="font-weight: 600">SemiBold 600</span><span style="font-weight: 700">Bold 700</span><span style="font-style: italic">Italic</span></p>
+</div>
+</div>
+<div class="sb-type" style="--face: 'Fira Mono', monospace">
+<div class="sb-aa" aria-hidden="true">Aa</div>
+<div>
+<p class="sb-face">Fira Mono</p>
+<p class="sb-role">Inline code and code blocks</p>
+<p class="sb-glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+<p class="sb-weights"><span style="font-weight: 400">Regular 400</span><span style="font-weight: 500">Medium 500</span><span style="font-weight: 700">Bold 700</span></p>
+</div>
+</div>
+</div>
+```
+
+Web pages start from a root size of 18px. Headings follow a major second scale, where each level is 1.125 times the next. Pixel values are rounded.
+
+```{=html}
+<div class="sb-scale">
+<div><span class="sb-hex">h1, 1.802rem, 32px</span><span style="font-size: 1.802rem">Workshop title</span></div>
+<div><span class="sb-hex">h2, 1.602rem, 29px</span><span style="font-size: 1.602rem">Section heading</span></div>
+<div><span class="sb-hex">h3, 1.424rem, 26px</span><span style="font-size: 1.424rem">Subsection heading</span></div>
+<div><span class="sb-hex">h4, 1.266rem, 23px</span><span style="font-size: 1.266rem">Minor heading</span></div>
+<div><span class="sb-hex">h5, 1.125rem, 20px</span><span style="font-size: 1.125rem">Small heading</span></div>
+<div><span class="sb-hex">h6, 1rem, 18px</span><span style="font-size: 1rem">Smallest heading</span></div>
+</div>
+```
+
+## Logo
+
+The logo is a round mark cut by waves, followed by the name.
+
+```{=html}
+<div class="sb-logos">
+<figure><div style="--page: var(--brand-mist)"><img src="_extensions/abstrave/assets/abstrave.svg" alt="Abstrave logo with dark lettering"></div><figcaption><strong>abstrave</strong>, for light surfaces</figcaption></figure>
+<figure><div style="--page: var(--brand-lagoon)"><img src="_extensions/abstrave/assets/abstrave-dark.svg" alt="Abstrave logo with light lettering"></div><figcaption><strong>abstrave-dark</strong>, for dark surfaces</figcaption></figure>
+</div>
+```
+
+- On websites it sits in the navbar when the website sets it there, or in the sidebar when there is no navbar. It follows the light or dark mode. On phones only the round mark shows.
+- On slides it sits at the top right, and switches to light lettering on dark slides.
+- In Typst PDFs it sits at the top left of the page.
+- Keep the logo unaltered: do not recolor, stretch or rotate it.
+
+## Favicon
+
+The round mark of the logo, without the name.
+
+![](_extensions/abstrave/assets/favicon.png){width=64 fig-alt="Abstrave favicon, a round mark cut by waves"}
+
+- It shows in the browser tab of every page of a website, presentations included.
+- It is also the small logo of the brand, which Quarto shows in the navbar unless the website sets another logo.
+- A website with its own favicon keeps it.
+
+## Wave lines
+
+Fine wave lines are the visual signature. They flow in from the right edge, gather into a fold and leave the title area clear.
+
+```{=html}
+<div class="sb-tiles sb-mist">
+<div><svg viewBox="0 0 140 140" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M-5 6C45 6 95 6 145 6M-5 15.1C45 15.1 95 15.1 145 15.1M-5 24.3C45 24.3 95 24.3 145 24.3M-5 33.4C45 33.4 95 33.4 145 33.4M-5 42.6C45 42.6 95 42.6 145 42.6M-5 51.7C45 51.7 95 51.7 145 51.7M-5 60.9C45 60.9 95 60.9 145 60.9M-5 70C45 70 95 70 145 70M-5 79.1C45 79.1 95 79.1 145 79.1M-5 88.3C45 88.3 95 88.3 145 88.3M-5 97.4C45 97.4 95 97.4 145 97.4M-5 106.6C45 106.6 95 106.6 145 106.6M-5 115.7C45 115.7 95 115.7 145 115.7M-5 124.9C45 124.9 95 124.9 145 124.9M-5 134C45 134 95 134 145 134"/></svg><p><strong>Lines</strong><br>Thin lines, evenly spaced.</p></div>
+<div><svg viewBox="0 0 140 140" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M-5 0C45 -60 95 50 145 -14M-5 10C45 -50 95 60 145 -4M-5 20C45 -40 95 70 145 6M-5 30C45 -30 95 80 145 16M-5 40C45 -20 95 90 145 26M-5 50C45 -10 95 100 145 36M-5 60C45 0 95 110 145 46M-5 70C45 10 95 120 145 56M-5 80C45 20 95 130 145 66M-5 90C45 30 95 140 145 76M-5 100C45 40 95 150 145 86M-5 110C45 50 95 160 145 96M-5 120C45 60 95 170 145 106M-5 130C45 70 95 180 145 116M-5 140C45 80 95 190 145 126M-5 150C45 90 95 200 145 136M-5 160C45 100 95 210 145 146"/></svg><p><strong>Wave</strong><br>Every line follows the same curve.</p></div>
+<div><svg viewBox="0 0 140 140" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M-5 30C45 -30 95 60 145 -10M-5 36.7C45 -20 95 63.3 145 -0.6M-5 43.3C45 -10 95 66.7 145 8.9M-5 50C45 0 95 70 145 18.3M-5 56.7C45 10 95 73.3 145 27.8M-5 63.3C45 20 95 76.7 145 37.2M-5 70C45 30 95 80 145 46.7M-5 76.7C45 40 95 83.3 145 56.1M-5 83.3C45 50 95 86.7 145 65.6M-5 90C45 60 95 90 145 75M-5 96.7C45 70 95 93.3 145 84.4M-5 103.3C45 80 95 96.7 145 93.9M-5 110C45 90 95 100 145 103.3M-5 116.7C45 100 95 103.3 145 112.8M-5 123.3C45 110 95 106.7 145 122.2M-5 130C45 120 95 110 145 131.7M-5 136.7C45 130 95 113.3 145 141.1M-5 143.3C45 140 95 116.7 145 150.6M-5 150C45 150 95 120 145 160"/></svg><p><strong>Blend</strong><br>The first line turns gradually into the last.</p></div>
+<div><svg viewBox="0 0 140 140" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M-5 110C45 40 85 80 145 -20M-5 105.5C45 44 85.5 78.5 145 -9.5M-5 101C45 48 86 77 145 1M-5 96.5C45 52 86.5 75.5 145 11.5M-5 92C45 56 87 74 145 22M-5 87.5C45 60 87.5 72.5 145 32.5M-5 83C45 64 88 71 145 43M-5 78.5C45 68 88.5 69.5 145 53.5M-5 74C45 72 89 68 145 64M-5 69.5C45 76 89.5 66.5 145 74.5M-5 65C45 80 90 65 145 85M-5 60.5C45 84 90.5 63.5 145 95.5M-5 56C45 88 91 62 145 106M-5 51.5C45 92 91.5 60.5 145 116.5M-5 47C45 96 92 59 145 127M-5 42.5C45 100 92.5 57.5 145 137.5M-5 38C45 104 93 56 145 148M-5 33.5C45 108 93.5 54.5 145 158.5M-5 29C45 112 94 53 145 169M-5 24.5C45 116 94.5 51.5 145 179.5M-5 20C45 120 95 50 145 190"/></svg><p><strong>Pinch</strong><br>Crossing lines gather into a fold.</p></div>
+</div>
+<div class="sb-two sb-wide">
+<div><div class="sb-banner sb-mist">Mist<img src="_extensions/abstrave/assets/waves.webp" alt=""></div></div>
+<div><div class="sb-banner sb-lagoon">Lagoon<img src="_extensions/abstrave/assets/waves.webp" alt=""></div></div>
+</div>
+```
+
+- Lines are teal-light on mist in light mode, and the same lines at 40% strength on lagoon in dark mode.
+- Presentation covers are white, with waves that rise from the bottom and the right edge and fade towards the title. The title sits on the left and an illustration on the right.
+- On small screens, the web banner drops the lines and keeps the color.
+
+## Components
+
+Buttons and badges keep their teals in both modes. One without a color class looks like the primary one.
+
+[Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary} [Small]{.btn .btn-sm} [Extra small]{.btn .btn-xs}
+
+[Primary]{.badge .badge-primary} [Secondary]{.badge .badge-secondary} [Tertiary]{.badge .badge-tertiary}
+
+> Blockquotes have a teal rule on a soft tint.
+
+Callouts show their type in the header tint only. The border stays neutral, and the icon follows the text color.
+
+::: {.callout-note}
+Notes use teal.
+:::
+
+::: {.callout-tip}
+Tips use sage.
+:::
+
+::: {.callout-important}
+Important callouts use berry.
+:::
+
+::: {.callout-caution}
+Caution uses rust.
+:::
+
+::: {.callout-warning}
+Warnings use gold.
+:::
+
+The [Report](report/index.qmd) and [Presentation](slides/index.qmd) show more components in context.
+
+## Contrast
+
+Aim for at least 4.5:1 for normal text, the WCAG AA level. Ink reads well on the light teals, and white on teal-dark and teal-deep. Teal itself sits in between, so keep it for lines, icons and large type.
+
+```{=html}
+<div class="sb-two sb-contrast">
+<figure><div class="sb-sample" style="--swatch: var(--brand-teal-light); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">teal-light</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 8.6:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-teal); --ink: var(--brand-white)"><div><span class="text-nowrap">white</span> on <span class="text-nowrap">teal</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 3.4:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-white); --ink: var(--brand-teal-dark)"><div><span class="text-nowrap">teal-dark</span> on <span class="text-nowrap">white</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 5.2:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-white); --ink: var(--brand-teal)"><div><span class="text-nowrap">teal</span> on <span class="text-nowrap">white</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 3.4:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-abyss); --ink: var(--brand-teal-light)"><div><span class="text-nowrap">teal-light</span> on <span class="text-nowrap">abyss</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 9.8:1</figcaption></figure>
+<figure><div class="sb-sample" style="--swatch: var(--brand-abyss); --ink: var(--brand-teal-dark)"><div><span class="text-nowrap">teal-dark</span> on <span class="text-nowrap">abyss</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid for small text</strong>, 3.3:1</figcaption></figure>
+</div>
+```
+
+Primary buttons and badges set smoke text on teal-dark, at 4.8:1. On slides they use teal-deep, at 5.9:1.
+
+## Using the colors
+
+Every color on this page is available by name, in CSS as a variable and in Quarto as a shortcode.
+
+```css
+.highlight {
+  border-left: 4px solid var(--brand-teal);
+}
+```
+
+```markdown
+Our teal is {{{< brand color teal >}}}.
+```
+
+For a color that follows the light or dark mode, use the variable of a role: `--bs-primary`, `--bs-secondary`, `--bs-success`, `--bs-info`, `--bs-warning` or `--bs-danger`.

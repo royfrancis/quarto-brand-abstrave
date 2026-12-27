@@ -1,0 +1,77 @@
+---
+title: quarto-brand-abstrave
+subtitle: "A brand extension for Quarto projects"
+format: html
+---
+
+## Features
+
+- Soft teal tints, dark slate text and fine wave lines
+- Nunito for text and headings, Fira Mono for code
+- Abstrave logo for websites, presentations and Typst PDFs
+- Favicon for websites
+- Light and dark mode
+- Styles for HTML documents, websites and RevealJS presentations
+- Shortcodes for the current year, date and time
+
+## Install
+
+- Requires Quarto >= 1.8.0
+- In the root of the Quarto project (a `_quarto.yml` file is required), run in the terminal:
+
+```bash
+quarto add royfrancis/quarto-brand-abstrave
+```
+
+This installs the extension in the `_extensions` folder.
+
+## Usage
+
+Quarto applies the brand automatically. Remove any local `_brand.yml` from the project.
+
+To turn the brand off for a single page, add this to the page:
+
+```yaml
+brand: false
+```
+
+The Abstrave logo is added to presentations, Typst PDFs and the sidebar of websites without a navbar. A navbar shows the favicon unless the website sets the wide logo, as described below. To leave the logo out:
+
+- Website: add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`
+- Presentation: add `logo: false` under `revealjs` in the document
+- Typst PDF: set `brand: false` in the document, which leaves out the whole brand
+
+Presentation covers show an illustration beside the title. To leave it out, add this to the document:
+
+```yaml
+title-slide-attributes:
+  data-hero: "false"
+```
+
+The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand. To show the wide logo there instead, add this to `_quarto.yml`:
+
+```yaml
+website:
+  navbar:
+    logo:
+      light: abstrave
+      dark: abstrave-dark
+```
+
+To use another favicon, set `favicon` under `website`.
+
+To update the extension to the latest version, run:
+
+```bash
+quarto update royfrancis/quarto-brand-abstrave
+```
+
+See the [Report](report/index.qmd) and [Slides](slides/index.qmd) for examples.
+
+## Shortcodes
+
+| Shortcode | Output |
+|---|---|
+| `{{{< current_year >}}}` | Year, such as 2026 |
+| `{{{< current_date >}}}` | Date as DD-MM-YYYY |
+| `{{{< current_time >}}}` | Time as HH:MM:SS |
