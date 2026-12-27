@@ -1,0 +1,1 @@
+window.abstrave = () => ({ id: "abstrave" });

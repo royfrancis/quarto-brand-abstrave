@@ -1,0 +1,6 @@
+/* Drawn as a banner background so that custom banners replace it. Without the brand the veil is not defined and nothing is drawn */
+@media (min-width: 768px) {
+  header .quarto-title-banner {
+    background-image: linear-gradient(var(--abstrave-veil), var(--abstrave-veil)), url("waves.webp");
+  }
+}
