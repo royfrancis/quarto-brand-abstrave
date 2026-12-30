@@ -331,6 +331,7 @@ defaults:
       }
       /* Outline buttons that would be too faint */
       main .btn-outline-dark { @include button-outline-variant($body-color, $body-bg); }
+      .badge.bg-light.text-dark { color: $body-color !important; } /* both classes are dark in dark mode */
       main .btn-outline-secondary { --bs-btn-color: #{if($dark, $secondary, $body-color)}; }
       .btn a, .badge a { color: inherit !important; text-decoration: none; }
       @each $name, $color in map-merge($colors, ("light": $gray-500, "dark": $body-color)) {
