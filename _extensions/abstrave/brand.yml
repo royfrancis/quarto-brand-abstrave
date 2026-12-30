@@ -291,6 +291,13 @@ defaults:
         "secondary": ($brand-teal-light, $brand-ink),
         "tertiary": ($brand-mist, $brand-ink)
       );
+      @if $dark {
+        $fills: (
+          "primary": ($brand-teal-dark, $brand-smoke),
+          "secondary": ($brand-lagoon, $brand-teal-light),
+          "tertiary": ($brand-slate, $brand-mist)
+        );
+      }
       $colors: ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger);
       @each $name, $color in $colors {
         $tone: map-get($fills, $name);
@@ -302,11 +309,11 @@ defaults:
           --bs-btn-bg: #{$fill};
           --bs-btn-border-color: #{$fill};
           --bs-btn-hover-color: #{$text};
-          --bs-btn-hover-bg: #{darken($fill, 5%)};
-          --bs-btn-hover-border-color: #{darken($fill, 5%)};
+          --bs-btn-hover-bg: #{if($dark, lighten($fill, 5%), darken($fill, 5%))};
+          --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
           --bs-btn-active-color: #{$text};
-          --bs-btn-active-bg: #{darken($fill, 10%)};
-          --bs-btn-active-border-color: #{darken($fill, 10%)};
+          --bs-btn-active-bg: #{if($dark, lighten($fill, 10%), darken($fill, 10%))};
+          --bs-btn-active-border-color: var(--bs-btn-active-bg);
           --bs-btn-disabled-color: #{$text};
           --bs-btn-disabled-bg: #{$fill};
           --bs-btn-disabled-border-color: #{$fill};

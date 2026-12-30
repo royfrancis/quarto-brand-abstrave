@@ -140,11 +140,11 @@ Teals carry the brand. The number in each circle is the contrast ratio of its ow
 ```{=html}
 <div class="sb-swell">
 <div><i style="--swatch: var(--brand-mist-light); --ink: var(--brand-ink); --size: 8rem">13.6</i><span class="sb-name">mist-light</span><span class="sb-hex">{{< brand color mist-light >}}</span><p>Blockquotes in light mode</p></div>
-<div><i style="--swatch: var(--brand-mist); --ink: var(--brand-ink); --size: 8rem">11.5</i><span class="sb-name">mist</span><span class="sb-hex">{{< brand color mist >}}</span><p>Banner and navbar in light mode, tertiary buttons</p></div>
-<div><i style="--swatch: var(--brand-teal-light); --ink: var(--brand-ink); --size: 8rem">8.6</i><span class="sb-name">teal-light</span><span class="sb-hex">{{< brand color teal-light >}}</span><p>Wave lines, secondary buttons, links in dark mode</p></div>
+<div><i style="--swatch: var(--brand-mist); --ink: var(--brand-ink); --size: 8rem">11.5</i><span class="sb-name">mist</span><span class="sb-hex">{{< brand color mist >}}</span><p>Banner, navbar and tertiary buttons in light mode</p></div>
+<div><i style="--swatch: var(--brand-teal-light); --ink: var(--brand-ink); --size: 8rem">8.6</i><span class="sb-name">teal-light</span><span class="sb-hex">{{< brand color teal-light >}}</span><p>Wave lines, secondary buttons in light mode, links in dark mode</p></div>
 <div><i style="--swatch: var(--brand-teal); --ink: var(--brand-ink); --size: 8rem">4.4</i><span class="sb-name">teal</span><span class="sb-hex">{{< brand color teal >}}</span><p>Accent, note callouts, rules of blockquotes</p></div>
 <div><i style="--swatch: var(--brand-teal-dark); --ink: var(--brand-white); --size: 8rem">5.2</i><span class="sb-name">teal-dark</span><span class="sb-hex">{{< brand color teal-dark >}}</span><p>Links and primary buttons</p></div>
-<div><i style="--swatch: var(--brand-teal-deep); --ink: var(--brand-white); --size: 8rem">6.5</i><span class="sb-name">teal-deep</span><span class="sb-hex">{{< brand color teal-deep >}}</span><p>Links and primary buttons on slides, active navbar item in light mode</p></div>
+<div><i style="--swatch: var(--brand-teal-deep); --ink: var(--brand-white); --size: 8rem">6.5</i><span class="sb-name">teal-deep</span><span class="sb-hex">{{< brand color teal-deep >}}</span><p>Links and primary buttons on light slides, active navbar item in light mode</p></div>
 </div>
 ```
 
@@ -175,8 +175,8 @@ Dark mode keeps a trace of teal in every surface.
 
 ```{=html}
 <div class="sb-strip">
-<div style="--swatch: var(--brand-lagoon); --ink: var(--brand-mist)"><span class="sb-name">lagoon</span><span class="sb-hex">{{< brand color lagoon >}}</span><p>Banner and navbar</p></div>
-<div style="--swatch: var(--brand-slate); --ink: var(--brand-fog)"><span class="sb-name">slate</span><span class="sb-hex">{{< brand color slate >}}</span><p>Inline code, blockquotes</p></div>
+<div style="--swatch: var(--brand-lagoon); --ink: var(--brand-mist)"><span class="sb-name">lagoon</span><span class="sb-hex">{{< brand color lagoon >}}</span><p>Banner, navbar, secondary buttons</p></div>
+<div style="--swatch: var(--brand-slate); --ink: var(--brand-fog)"><span class="sb-name">slate</span><span class="sb-hex">{{< brand color slate >}}</span><p>Inline code, blockquotes, tertiary buttons</p></div>
 <div style="--swatch: var(--brand-abyss); --ink: var(--brand-fog)"><span class="sb-name">abyss</span><span class="sb-hex">{{< brand color abyss >}}</span><p>Page</p></div>
 <div style="--swatch: var(--brand-trench); --ink: var(--brand-fog)"><span class="sb-name">trench</span><span class="sb-hex">{{< brand color trench >}}</span><p>Code blocks</p></div>
 <div style="--swatch: var(--brand-haze); --ink: var(--brand-trench)"><span class="sb-name">haze</span><span class="sb-hex">{{< brand color haze >}}</span><p>Footer text</p></div>
@@ -334,7 +334,7 @@ Fine wave lines are the visual signature. They flow in from the right edge, gath
 
 ## Components
 
-Buttons and badges keep their teals in both modes. One without a color class looks like the primary one.
+Secondary and tertiary buttons and badges take darker teals in dark mode. One without a color class looks like the primary one.
 
 [Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary} [Small]{.btn .btn-sm} [Extra small]{.btn .btn-xs}
 
@@ -381,7 +381,7 @@ Aim for at least 4.5:1 for normal text, the WCAG AA level. Ink reads well on the
 </div>
 ```
 
-Primary buttons and badges set smoke text on teal-dark, at 4.8:1. On slides they use teal-deep, at 5.9:1.
+Primary buttons and badges set smoke text on teal-dark, at 4.8:1. On light slides they use teal-deep, at 5.9:1.
 
 ## Using the colors
 
